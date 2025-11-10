@@ -1,0 +1,628 @@
+==================================
+enable
+conf t
+hostname F1-Mngt-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 10
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+=====================================
+
+enable
+conf t
+hostname F1-Res-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 20
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+======================================
+
+enable
+conf t
+hostname F1-HR-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 30
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+=====================================
+
+enable
+conf t
+hostname F2-Mkt-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 40
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+======================================
+
+enable
+conf t
+hostname F2-Acc-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 50
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+=======================================
+
+enable
+conf t
+hostname F2-Fin-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 60
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+=====================================
+
+enable
+conf t
+hostname F3-LS-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 70
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+======================================
+
+enable
+conf t
+hostname F3-CC-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 80
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+======================================
+
+enable
+conf t
+hostname F3-GA-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 90
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+=======================================
+
+enable
+conf t
+hostname F3-ADM-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 100
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+======================================
+
+enable
+conf t
+hostname F3-ICT-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 110
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+======================================
+
+enable
+conf t
+hostname F3-SR-SW
+no ip domain-lookup
+int range f0/1-2
+switchport mode trunk
+exit
+vlan 10
+name Mngt
+exit
+int range f0/3-24
+switchport mode access
+switchport access vlan 120
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+do wr
+exit
+
+======================================
+
+Floor 1 L3 Switch
+en
+conf t
+hostname F1-L3-switch
+no ip domain-lookup
+ip domain-name cisco.net
+username cisco password cisco
+crypto key generate rsa
+1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+exit
+do wr
+int range g1/0/3-8
+switchport mode trunk
+int range g1/0/1-2
+no switchport
+int g1/0/1
+ip ad 10.10.10.1 255.255.255.252
+exit
+int g1/0/2
+ip ad 10.10.10.9 255.255.255.252
+exit
+F1-L3-switch(config-router)#network 10.10.10.0 0.0.0.3 area 0
+F1-L3-switch(config-router)#network 10.10.10.8 0.0.0.3 area 0
+network 192.168.10.0 0.0.0.63 area 0
+network 192.168.10.64 0.0.0.63 area 0
+network 192.168.10.128 0.0.0.63 area 0
+network 192.168.10.192 0.0.0.63 area 0
+network 192.168.11.0 0.0.0.63 area 0
+network 192.168.11.64 0.0.0.63 area 0
+vlan 10
+vlan 20
+vlan 30
+vlan 40 
+vlan 50
+vlan 60
+int vlan 10
+no shutdown
+ip address 192.168.10.1 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 20
+no shutdown
+ip address 192.168.10.65 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 30
+no shutdown
+ip address 192.168.10.129 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 40
+no shutdown
+ip address 192.168.10.193 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 50
+no shutdown
+ip address 192.168.11.1 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 60
+no shutdown
+ip address 192.168.11.65 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+
+=====================================
+
+Floor 2 L3 Switch
+en
+conf t
+hostname F1-L3-switch
+no ip domain-lookup
+ip domain-name cisco.net
+username cisco password cisco
+crypto key generate rsa
+1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+exit
+do wr
+int range g1/0/1-2
+no switchport
+int g1/0/1
+ip ad 10.10.10.5 255.255.255.252
+exit
+int g1/0/2
+ip ad 10.10.10.13 255.255.255.252
+exit
+F2-L3-switch(config)#ip routing
+F2-L3-switch(config)#router ospf 10
+F2-L3-switch(config-router)#network 10.10.10.4 0.0.0.3 area 0
+F2-L3-switch(config-router)#network 10.10.10.12 0.0.0.3 area 0
+F2-L3-switch(config-router)#network 192.168.10.0 0.0.0.63 area 0
+F2-L3-switch(config-router)#network 192.168.10.64 0.0.0.63 area 0
+F2-L3-switch(config-router)#network 192.168.10.128 0.0.0.63 area 0
+F2-L3-switch(config-router)#network 192.168.10.192 0.0.0.63 area 0
+F2-L3-switch(config-router)#network 192.168.11.0 0.0.0.63 area 0
+F2-L3-switch(config-router)#network 192.168.11.64 0.0.0.63 area 0
+vlan 10
+vlan 20
+vlan 30
+vlan 40 
+vlan 50
+vlan 60
+int vlan 10
+no shutdown
+ip address 192.168.10.1 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 20
+no shutdown
+ip address 192.168.10.65 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 30
+no shutdown
+ip address 192.168.10.129 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 40
+no shutdown
+ip address 192.168.10.193 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 50
+no shutdown
+ip address 192.168.11.1 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 60
+no shutdown
+ip address 192.168.11.65 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+
+========================================
+Floor 3 L3 Switch
+en
+conf t
+hostname F1-L3-switch
+no ip domain-lookup
+ip domain-name cisco.net
+username cisco password cisco
+crypto key generate rsa
+1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+exit
+do wr
+int range g1/0/1-2
+no switchport
+int g1/0/1
+ip ad 10.10.10.41 255.255.255.252
+exit
+int g1/0/2
+ip ad 10.10.10.45 255.255.255.252
+exit
+ip routing
+router ospf 10
+network 10.10.10.40 0.0.0.3 area 0
+network 10.10.10.44 0.0.0.3 area 0
+network 192.168.11.128 0.0.0.63 area 0
+network 192.168.11.192 0.0.0.63 area 0
+network 192.168.12.0 0.0.0.63 area 0
+network 192.168.12.64 0.0.0.63 area 0
+network 192.168.12.128 0.0.0.63 area 0
+network 192.168.12.192 0.0.0.63 area 0
+
+vlan 70
+vlan 80
+vlan 90
+vlan 100
+vlan 110
+vlan 120
+int vlan 70
+no shutdown
+ip address 192.168.11.129 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 80
+no shutdown
+ip address 192.168.11.193 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 90
+no shutdown
+ip address 192.168.12.1 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 100
+no shutdown
+ip address 192.168.12.65 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 110
+no shutdown
+ip address 192.168.12.129 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+int vlan 120
+no shutdown
+ip address 192.168.12.193 255.255.255.192
+ip helper-address 192.168.12.196
+exit
+
+=======================================
+Floor 4 L3 Switch
+en
+conf t
+hostname F1-L3-switch
+no ip domain-lookup
+ip domain-name cisco.net
+username cisco password cisco
+crypto key generate rsa
+1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+exit
+do wr
+int range g1/0/1-2
+no switchport
+int g1/0/1
+ip ad 10.10.10.49 255.255.255.252
+exit
+int g1/0/2
+ip ad 10.10.10.53 255.255.255.252
+exit
+ip routing
+router ospf 10
+network 10.10.10.52 0.0.0.3 area 0
+network 10.10.10.48 0.0.0.3 area 0
+network 192.168.11.128 0.0.0.63 area 0
+network 192.168.11.192 0.0.0.63 area 0
+network 192.168.12.0 0.0.0.63 area 0
+network 192.168.12.64 0.0.0.63 area 0
+network 192.168.12.128 0.0.0.63 area 0
+network 192.168.12.192 0.0.0.63 area 0
+
+=======================================
+Floor 1 Router
+
+en
+conf t
+hostname Floor-1-Router
+no ip domain-lookup
+ip domain-name cisco.net
+username cisco password cisco
+crypto key generate rsa
+1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+exit
+do wr
+int g0/1
+ip ad 10.10.10.2 255.255.255.252
+int g0/2
+ip ad 10.10.10.6 255.255.255.252
+exit
+Floor-1-Router(config-router)#network 10.10.10.0 0.0.0.3 area 0
+Floor-1-Router(config-router)#network 10.10.10.4 0.0.0.3 area 0
+Floor-1-Router(config-router)#network 10.10.10.16 0.0.0.3 area 0
+Floor-1-Router(config-router)#network 10.10.10.28 0.0.0.3 area 0
+Floor-1-Router(config-router)#network 10.10.10.32 0.0.0.3 area 0
+===================================
+Floor 2 Router
+
+en
+conf t
+hostname Floor-2-Router
+no ip domain-lookup
+ip domain-name cisco.net
+username cisco password cisco
+crypto key generate rsa
+1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+exit
+do wr
+int g0/1
+ip ad 10.10.10.10 255.255.255.252
+int g0/2
+ip ad 10.10.10.14 255.255.255.252
+exit
+Floor-3-ROuter(config-router)#network 10.10.10.32 0.0.0.3 area 0
+
+Floor-3-ROuter(config-router)#network 10.10.10.20 0.0.0.3 area 0
+Floor-3-ROuter(config-router)#network 10.10.10.36 0.0.0.3 area 0
+Floor-3-ROuter(config-router)#network 10.10.10.48 0.0.0.3 area 0
+Floor-3-ROuter(config-router)#network 10.10.10.40 0.0.0.3 area 0
+====================================
+Floor 3 Router
+
+en
+conf t
+hostname Floor-3-ROuter
+no ip domain-lookup
+ip domain-name cisco.net
+username cisco password cisco
+crypto key generate rsa
+1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+exit
+do wr
+int g0/1
+ip ad 10.10.10.42 255.255.255.252
+int g0/2
+ip ad 10.10.10.50 255.255.255.252
+exit
+Floor-2-Router(config-router)#network 10.10.10.12 0.0.0.3 area 0
+Floor-2-Router(config-router)#network 10.10.10.8 0.0.0.3 area 0
+Floor-2-Router(config-router)#network 10.10.10.16 0.0.0.3 area 0
+Floor-2-Router(config-router)#network 10.10.10.16 0.0.0.3 area 0
+Floor-2-Router(config-router)#network 10.10.10.20 0.0.0.3 area 0                                    
+Floor-2-Router(config-router)#network 10.10.10.24 0.0.0.3 area 024
+====================================
+Floor 4 Router
+
+en
+conf t
+hostname Floor-4-Router
+no ip domain-lookup
+ip domain-name cisco.net
+username cisco password cisco
+crypto key generate rsa
+1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+exit
+do wr
+int g0/1
+ip ad 10.10.10.46 255.255.255.252
+int g0/2
+ip ad 10.10.10.54 255.255.255.252
+exit
+Floor-4-Router(config-router)#network 10.10.10.24 0.0.0.3 area 0
+Floor-4-Router(config-router)#network 10.10.10.28 0.0.0.3 area 0
+Floor-4-Router(config-router)#network 10.10.10.36 0.0.0.3 area 0
+Floor-4-Router(config-router)#network 10.10.10.36 0.0.0.3 area 0
+00:11:54: %OSPF-5-ADJCHG: Process 10, Nbr 10.10.10.50 on Serial0/2/1 f
+Floor-4-Router(config-router)#network 10.10.10.44 0.0.0.3 area 0
+Floor-4-Router(config-router)#network 10.10.10.52 0.0.0.3 area 0
+
+====================================
